@@ -126,19 +126,9 @@
       overflow: hidden;
     }
 
-    #layer-rayner {
-      z-index: 2;
-      clip-path: inset(0 50% 0 0);
-    }
-    #layer-comp {
-      z-index: 1;
-    }
-
-    .scene-svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    #layer-rayner { z-index: 2; clip-path: inset(0 50% 0 0); }
+    #layer-comp { z-index: 1; }
+    .scene-svg { width: 100%; height: 100%; display: block; }
 
     .badge-lens {
       position: absolute;
@@ -154,19 +144,8 @@
       flex-direction: column;
       gap: 2px;
     }
-    .badge-left {
-      left: 14px;
-      background: rgba(0, 94, 184, 0.85);
-      border: 1px solid var(--accent);
-      color: #fff;
-    }
-    .badge-right {
-      right: 14px;
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid var(--comp);
-      color: #fbbf24;
-      text-align: right;
-    }
+    .badge-left { left: 14px; background: rgba(0, 94, 184, 0.85); border: 1px solid var(--accent); color: #fff; }
+    .badge-right { right: 14px; background: rgba(15, 23, 42, 0.88); border: 1px solid var(--comp); color: #fbbf24; text-align: right; }
     .badge-sub { font-size: 0.72rem; font-weight: 500; opacity: 0.94; }
 
     .split-divider {
@@ -286,10 +265,8 @@
     <div class="compare-stage" id="compare-stage">
       <div class="badge-lens badge-left" id="badge-r"></div>
       <div class="badge-lens badge-right" id="badge-c"></div>
-
       <div class="eye-layer" id="layer-comp"></div>
       <div class="eye-layer" id="layer-rayner"></div>
-
       <div class="split-divider" id="split-divider">
         <div class="split-handle">◀ ▶</div>
       </div>
@@ -305,7 +282,7 @@
 </div>
 
 <script>
-window.addEventListener('DOMContentLoaded', function() {
+(function() {
   const diopters = [1.0, 0.5, 0.0, -0.5, -1.0, -1.5, -2.0, -2.5, -3.0, -3.5];
 
   const raynerCurves = {
@@ -336,218 +313,4 @@ window.addEventListener('DOMContentLoaded', function() {
       note: '<strong>RayOne EMV (Emetropía):</strong> Óptica no difractiva con perfil nocturno equivalente a un monofocal. Máximo contraste nocturno y visión funcional hasta intermedia (-1.5 D: 0.11 logMAR), requiriendo gafas para lectura fina (-2.5 D: 0.32 logMAR).',
       ref: 'RayOne EMV: Rayner Clinical Data (RDTR 1937); Estudio multicéntrico en 8 países.'
     },
-    emv_mono: {
-      name: 'RayOne EMV (Monovisión -1.5 D)',
-      va: [0.18, 0.03, -0.04, -0.01, 0.02, 0.04, 0.08, 0.14, 0.24, 0.36],
-      lightLoss: 0.00,
-      haloType: 'monofocal',
-      haloIntensity: 0.10,
-      note: '<strong>RayOne EMV (Monovisión -1.5 D):</strong> Fusión binocular continua de lejos a cerca (-2.5 D: 0.14 logMAR / 20/28) conservando la transmisión lumínica completa y ausencia de halos difractivos.',
-      ref: 'RayOne EMV Monovisión: Rayner Global Clinical Guidelines (Prof. Graham Barrett).'
-    }
-  };
-
-  const compCurves = {
-    puresee: {
-      name: 'J&J TECNIS PureSee',
-      va: [0.21, 0.04, -0.05, -0.01, 0.04, 0.10, 0.19, 0.29, 0.40, 0.49],
-      lightLoss: 0.02,
-      haloType: 'refractive',
-      haloIntensity: 0.18,
-      note: '<strong>J&J TECNIS PureSee:</strong> EDOF refractivo con bajo nivel de halos nocturnos, pero pierde definición en lectura cercana (-2.5 D: 0.29 logMAR / 20/39) frente a RayOne Galaxy (0.12 logMAR).',
-      ref: 'J&J PureSee: Promedio ponderado Corbett 2024, Hassel 2024, Tandogan 2024, Boccuzzi 2024.'
-    },
-    panoptix: {
-      name: 'Alcon Clareon PanOptix',
-      va: [0.21, 0.03, -0.06, 0.03, 0.11, 0.04, 0.00, 0.03, 0.16, 0.30],
-      lightLoss: 0.12,
-      haloType: 'diffractive',
-      haloIntensity: 0.72,
-      note: '<strong>Alcon PanOptix:</strong> Trifocal difractivo (88% eficiencia lumínica). Gran agudeza cercana (-2.5 D: 0.03 logMAR), pero genera anillos concéntricos marcados alrededor de luces nocturnas y caída a 1 m (-1.0 D: 0.11 logMAR).',
-      ref: 'Alcon PanOptix: Modi S et al. Ophthalmology 2021; Böhm M et al. JCRS 2019.'
-    },
-    vivity: {
-      name: 'Alcon Clareon Vivity',
-      va: [0.22, 0.05, -0.03, 0.01, 0.06, 0.13, 0.23, 0.34, 0.44, 0.50],
-      lightLoss: 0.04,
-      haloType: 'refractive',
-      haloIntensity: 0.20,
-      note: '<strong>Alcon Vivity:</strong> EDOF no difractivo (X-WAVE). Bajo perfil de halos, pero presenta desenfoque marcado en lectura cercana (-2.5 D: 0.34 logMAR / 20/44) y menor sensibilidad al contraste.',
-      ref: 'Alcon Vivity: Vivity DFU; Shafer 2022; Kandavel 2023; Savini 2025.'
-    },
-    atlara: {
-      name: 'ZEISS AT LARA 829MP',
-      va: [0.21, 0.05, -0.03, 0.01, 0.05, 0.11, 0.21, 0.32, 0.42, 0.49],
-      lightLoss: 0.09,
-      haloType: 'diffractive',
-      haloIntensity: 0.58,
-      note: '<strong>ZEISS AT LARA 829MP:</strong> EDOF difractivo. Presenta anillos de difracción nocturna y menor agudeza cercana (-2.5 D: 0.32 logMAR) comparado con Galaxy.',
-      ref: 'ZEISS AT LARA: Promedio ponderado binocular Reinhard 2020, Moore 2024, Ganesh 2021.'
-    },
-    atlisa: {
-      name: 'ZEISS AT LISA tri 839MP',
-      va: [0.22, 0.05, -0.04, 0.03, 0.10, 0.05, 0.03, 0.07, 0.19, 0.33],
-      lightLoss: 0.143,
-      haloType: 'diffractive',
-      haloIntensity: 0.78,
-      note: '<strong>ZEISS AT LISA tri 839MP:</strong> Trifocal difractivo de superficie completa (85.7% eficiencia lumínica; ~14% pérdida de luz) con alta percepción de halos nocturnos.',
-      ref: 'ZEISS AT LISA tri: Kohnen T et al. Am J Ophthalmol 2017; Acar & Tabakci 2021.'
-    },
-    eyhance: {
-      name: 'J&J TECNIS Eyhance',
-      va: [0.21, 0.04, -0.05, 0.02, 0.09, 0.18, 0.29, 0.40, 0.49, 0.50],
-      lightLoss: 0.00,
-      haloType: 'monofocal',
-      haloIntensity: 0.09,
-      note: '<strong>J&J TECNIS Eyhance:</strong> Monofocal mejorado. Buen contraste nocturno, pero el texto cercano (-2.5 D: 0.40 logMAR / 20/50) y a 67 cm (-1.5 D: 0.18 logMAR) se perciben borrosos.',
-      ref: 'J&J TECNIS Eyhance: US DFU (Z311769E) & DOF2021CT4006.'
-    },
-    symfony: {
-      name: 'J&J TECNIS Symfony',
-      va: [0.22, 0.05, -0.04, 0.00, 0.04, 0.10, 0.20, 0.31, 0.42, 0.50],
-      lightLoss: 0.08,
-      haloType: 'diffractive',
-      haloIntensity: 0.65,
-      note: '<strong>J&J TECNIS Symfony:</strong> EDOF difractivo (echelette). Genera halos y starbursts en conducción nocturna y cae en visión cercana (-2.5 D: 0.31 logMAR / 20/41).',
-      ref: 'J&J TECNIS Symfony: Rayner EMV Clinical Compendium.'
-    }
-  };
-
-  const state = {
-    rayner: 'galaxy',
-    comp: 'puresee',
-    light: 'day',
-    focusIdx: 2,
-    zoomPlane: 'all',
-    splitPct: 50
-  };
-
-  function toSnellen(va) {
-    return '20/' + Math.round(20 * Math.pow(10, va));
-  }
-
-  // <= 0.15 logMAR (20/28 o mejor, dentro de rango funcional cómodo) = 0 px (nitidez vectorial pura sin softening)
-  // 0.16 - 0.22 logMAR (límite funcional ~20/32) = leve suavizado (0.5 - 0.9 px)
-  // >= 0.25 logMAR (fuera de rango funcional, 20/35 a 20/63) = desenfoque clínico marcado (1.6 - 4.2 px)
-  function vaToBlurNum(va) {
-    if (va <= 0.15) return 0;
-    if (va <= 0.22) return Number(((va - 0.15) * 11).toFixed(2));
-    return Number((0.8 + (va - 0.22) * 12).toFixed(2));
-  }
-
-  function getPlaneBlurs(lensObj) {
-    return {
-      far: vaToBlurNum(lensObj.va[2]),  // 0.0 D
-      int: vaToBlurNum(lensObj.va[5]),  // -1.5 D
-      near: vaToBlurNum(lensObj.va[7])  // -2.5 D
-    };
-  }
-
-  function buildHaloSVG(cx, cy, color, lensObj, sideId) {
-    if (state.light !== 'night') return '';
-    const inten = lensObj.haloIntensity;
-    if (lensObj.haloType === 'diffractive') {
-      return `
-        <g opacity="${inten}">
-          <circle cx="${cx}" cy="${cy}" r="16" fill="none" stroke="${color}" stroke-width="2.2" />
-          <circle cx="${cx}" cy="${cy}" r="26" fill="none" stroke="${color}" stroke-width="1.8" stroke-dasharray="3,2" />
-          <circle cx="${cx}" cy="${cy}" r="37" fill="none" stroke="${color}" stroke-width="1.5" />
-          <circle cx="${cx}" cy="${cy}" r="49" fill="none" stroke="${color}" stroke-width="1.2" opacity="0.7" />
-          <circle cx="${cx}" cy="${cy}" r="62" fill="none" stroke="${color}" stroke-width="0.9" opacity="0.45" />
-          <circle cx="${cx}" cy="${cy}" r="45" fill="url(#glare-${sideId}-${color.replace('#','')})" />
-        </g>
-      `;
-    } else {
-      return `
-        <g opacity="${inten}">
-          <circle cx="${cx}" cy="${cy}" r="28" fill="url(#glare-${sideId}-${color.replace('#','')})" />
-        </g>
-      `;
-    }
-  }
-
-  function renderEyeScene(lensObj, sideId) {
-    const blurs = getPlaneBlurs(lensObj);
-    const isNight = state.light === 'night';
-
-    const brightness = isNight ? (1 - lensObj.lightLoss * 1.35).toFixed(2) : '1.00';
-    const contrast = isNight ? (1 - lensObj.lightLoss * 0.85).toFixed(2) : '1.00';
-
-    let viewBox = '0 0 1000 530';
-    if (state.zoomPlane === 'far') viewBox = '310 85 530 230';
-    if (state.zoomPlane === 'int') viewBox = '165 340 460 185';
-    if (state.zoomPlane === 'near') viewBox = '615 335 285 190';
-
-    const skyGrad = isNight
-      ? `<stop offset="0%" stop-color="#040711"/><stop offset="65%" stop-color="#0c152b"/><stop offset="100%" stop-color="#17233d"/>`
-      : `<stop offset="0%" stop-color="#1d63b8"/><stop offset="60%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#bae6fd"/>`;
-
-    const roadColor = isNight ? '#0b101b' : '#334155';
-    const grassColor = isNight ? '#06120e' : '#15803d';
-
-    // Solo aplica el atributo filter cuando blur > 0 para conservar el renderizado vectorial 100% nítido
-    const attrFar = blurs.far > 0 ? `filter="url(#blur-far-${sideId})"` : '';
-    const attrInt = blurs.int > 0 ? `filter="url(#blur-int-${sideId})"` : ''; const attrNear = blurs.near > 0 ? `filter="url(#blur-near-${sideId})"` : '';
-
-    return `
-      <svg class="scene-svg" viewBox="${viewBox}" preserveAspectRatio="xMidYMid slice"
-           style="filter: brightness(${brightness}) contrast(${contrast});">
-        <defs>
-          <linearGradient id="sky-${sideId}" x1="0" y1="0" x2="0" y2="1">${skyGrad}</linearGradient>
-          <filter id="blur-far-${sideId}"><feGaussianBlur stdDeviation="${blurs.far}" /></filter>
-          <filter id="blur-int-${sideId}"><feGaussianBlur stdDeviation="${blurs.int}" /></filter>
-          <filter id="blur-near-${sideId}"><feGaussianBlur stdDeviation="${blurs.near}" /></filter>
-
-          <radialGradient id="glare-${sideId}-ffffff">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
-            <stop offset="35%" stop-color="#e0f2fe" stop-opacity="0.35"/>
-            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="glare-${sideId}-ef4444">
-            <stop offset="0%" stop-color="#ef4444" stop-opacity="0.9"/>
-            <stop offset="40%" stop-color="#ef4444" stop-opacity="0.3"/>
-            <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="glare-${sideId}-fbbf24">
-            <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.95"/>
-            <stop offset="40%" stop-color="#f59e0b" stop-opacity="0.35"/>
-            <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-
-        <!-- PLANO 1: LEJOS (0.0 D) -->
-        <g ${attrFar}>
-          <rect width="1000" height="310" fill="url(#sky-${sideId})" />
-          <polygon points="0,260 180,175 370,250 560,165 780,245 1000,180 1000,275 0,275" fill="${isNight ? '#091122' : '#1e3a8a'}" opacity="0.65"/>
-          <rect y="265" width="1000" height="265" fill="${grassColor}" />
-          <polygon points="390,265 610,265 920,530 80,530" fill="${roadColor}" />
-          <line x1="500" y1="265" x2="500" y2="530" stroke="${isNight ? '#475569' : '#f8fafc'}" stroke-width="4" stroke-dasharray="18,16" />
-
-          <!-- Cartel Vial Lejano -->
-          <rect x="655" y="165" width="6" height="105" fill="#64748b" />
-          <rect x="785" y="165" width="6" height="105" fill="#64748b" />
-          <rect x="635" y="110" width="175" height="68" rx="6" fill="#047857" stroke="#ffffff" stroke-width="2.5" />
-          <text x="722" y="136" fill="#ffffff" font-size="15" font-weight="800" text-anchor="middle">SALIDA 42B</text>
-          <text x="722" y="156" fill="#d1fae5" font-size="11.5" font-weight="600" text-anchor="middle">CENTRO • 2.5 KM</text>
-          <text x="722" y="170" fill="#a7f3d0" font-size="9.5" text-anchor="middle">MAX 100 KM/H</text>
-
-          <!-- Auto adelante -->
-          <rect x="425" y="242" width="52" height="24" rx="5" fill="${isNight ? '#1e293b' : '#cbd5e1'}" />
-          <rect x="432" y="233" width="38" height="12" rx="3" fill="${isNight ? '#0f172a' : '#475569'}" />
-          <circle cx="433" cy="255" r="4" fill="${isNight ? '#ffffff' : '#fef08a'}" />
-          <circle cx="469" cy="255" r="4" fill="${isNight ? '#ffffff' : '#fef08a'}" />
-
-          <!-- Moto en carril derecho -->
-          <circle cx="555" cy="254" r="3.5" fill="${isNight ? '#ef4444' : '#dc2626'}" />
-          <rect x="551" y="243" width="8" height="14" rx="2" fill="${isNight ? '#1e293b' : '#334155'}" />
-
-          <!-- Farolas -->
-          <circle cx="355" cy="185" r="3.5" fill="${isNight ? '#fbbf24' : '#e2e8f0'}" />
-          <circle cx="635" cy="185" r="3.5" fill="${isNight ? '#fbbf24' : '#e2e8f0'}" />
-        </g>
-
-        <!-- HALOS Y GLARE NOCTURNO -->
-        ${buildHaloSVG(433, 255, '#ffffff', lensObj, sideId)}
-        ${buildHaloSVG(469, 255, '#ffffff', lensObj, sideId)}
-        ${buildHaloSVG(555, 254, '#ef4444', lensObj, sideId)}
-        ${buildHaloSVG(355, 185, '#fbbf24', lensObj, sideId)}
+    emv
